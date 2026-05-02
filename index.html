@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lauren Armstrong Photography · Sports & Youth Photography · Penn-Trafford, PA</title>
+  <meta name="description" content="Professional sports and youth photography rooted in Penn-Trafford. Team portraits, senior banners, trading cards, and novelties since 2009.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ── TOKENS ──────────────────────────────────────────────────────── */
+    :root {
+      --onyx:           #0A171D;
+      --onyx-deep:      #060E12;
+      --onyx-mid:       #132028;
+      --oceanic:        #003F47;
+      --oceanic-mid:    #005260;
+      --oceanic-lt:     #00697A;
+      --nectarine:      #FFBD76;
+      --nectarine-lt:   #FFCC95;
+      --nectarine-pale: #FFDDB5;
+      --wheat:          #FFFDF8;
+      --wheat-warm:     #FFF8F0;
+      --wheat-mid:      #F5EDE0;
+      --slate:          #4A5560;
+      --rule:           #D5CFC4;
+      --white:          #FFFFFF;
+
+      --font-display: 'EB Garamond', serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      --size-hero:    56px;
+      --size-xl:      40px;
+      --size-lg:      28px;
+      --size-md:      22px;
+      --size-eyebrow: 10px;
+      --size-body-lg: 17px;
+      --size-body:    15px;
+      --size-caption: 11px;
+
+      --lh-tight:   1.1;
+      --lh-snug:    1.2;
+      --lh-normal:  1.5;
+      --lh-relaxed: 1.65;
+
+      --ls-widest: 0.28em;
+      --ls-wider:  0.16em;
+      --ls-wide:   0.04em;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-fast: 150ms;
+      --dur-mid:  250ms;
+      --dur-slow: 400ms;
+
+      --shadow-sm: 0 1px 4px rgba(10,23,29,0.08);
+      --shadow-md: 0 4px 16px rgba(10,23,29,0.12);
+      --shadow-lg: 0 8px 40px rgba(10,23,29,0.18);
+
+      --radius-sm: 2px;
+      --radius-md: 4px;
+      --radius-lg: 8px;
+    }
+
+    /* ── RESET ───────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      font-size: var(--size-body);
+      color: var(--onyx);
+      background: var(--wheat);
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+      border: none;
+      background: none;
+      outline: none;
+      appearance: none;
+    }
+
+    /* ── EYEBROW ─────────────────────────────────────────────────────── */
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-body);
+      font-size: var(--size-eyebrow);
+      font-weight: 500;
+      letter-spacing: var(--ls-widest);
+      text-transform: uppercase;
+      color: var(--nectarine);
+      margin-bottom: 16px;
+    }
+    .eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 38px;
+      height: 1px;
+      background: var(--nectarine);
+      flex-shrink: 0;
+    }
+    .eyebrow--white {
+      color: var(--white);
+    }
+    .eyebrow--white::before {
+      background: var(--white);
+    }
+
+    /* ── FADE-IN SCROLL ANIMATION ────────────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity var(--dur-slow) var(--ease-out),
+                  transform var(--dur-slow) var(--ease-out);
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── NAV ─────────────────────────────────────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background var(--dur-mid) var(--ease-out),
+                  border-color var(--dur-mid) var(--ease-out);
+    }
+    .nav--scrolled {
+      background: var(--wheat);
+      border-bottom-color: var(--rule);
+    }
+    .nav__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav__wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .nav__name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--white);
+      letter-spacing: 0.01em;
+      transition: color var(--dur-mid);
+    }
+    .nav--scrolled .nav__name { color: var(--onyx); }
+    .nav__subtitle {
+      font-family: var(--font-body);
+      font-size: var(--size-eyebrow);
+      font-weight: 500;
+      letter-spacing: var(--ls-widest);
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      margin-top: 3px;
+      transition: color var(--dur-mid);
+    }
+    .nav--scrolled .nav__subtitle { color: var(--slate); }
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav__links a {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.82);
+      letter-spacing: var(--ls-wide);
+      transition: color var(--dur-fast);
+    }
+    .nav--scrolled .nav__links a { color: var(--slate); }
+    .nav__links a:hover { color: var(--white); }
+    .nav--scrolled .nav__links a:hover { color: var(--onyx); }
+    .nav__hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav__hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--white);
+      transition: transform var(--dur-mid), opacity var(--dur-mid), background var(--dur-mid);
+    }
+    .nav--scrolled .nav__hamburger span { background: var(--onyx); }
+    .nav__mobile {
+      display: none;
+      flex-direction: column;
+      background: var(--wheat);
+      border-top: 1px solid var(--rule);
+      padding: 20px 32px 24px;
+      gap: 20px;
+    }
+    .nav__mobile a {
+      font-size: 15px;
+      color: var(--slate);
+      letter-spacing: var(--ls-wide);
+    }
+    .nav--open .nav__mobile { display: flex; }
+    .nav--open .nav__hamburger span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav--open .nav__hamburger span:nth-child(2) { opacity: 0; }
+    .nav--open .nav__hamburger span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    @media (max-width: 768px) {
+      .nav__links { display: none; }
+      .nav__hamburger { display: flex; }
+    }
+
+    /* ── HERO ────────────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      background-image: url('/public/images/portfolio/SOCCER-5765.jpg');
+      background-size: cover;
+      background-position: center 30%;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Multi-stop overlay: clear at top so the photo reads, heavy at bottom for text legibility */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(6,14,18,0.15)  0%,
+        rgba(6,14,18,0.20) 35%,
+        rgba(6,14,18,0.55) 58%,
+        rgba(6,14,18,0.82) 100%
+      );
+      pointer-events: none;
+    }
+    .hero__inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 32px 80px;
+    }
+    .hero__headline {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 5.5vw, 68px);
+      font-weight: 500;
+      line-height: var(--lh-tight);
+      color: var(--white);
+      max-width: 860px;
+      margin-bottom: 24px;
+    }
+    .hero__headline em {
+      font-style: italic;
+      color: var(--nectarine);
+    }
+    .hero__subhead {
+      font-family: var(--font-body);
+      font-size: var(--size-body-lg);
+      color: var(--nectarine-pale);
+      line-height: var(--lh-relaxed);
+      margin-bottom: 40px;
+      max-width: 520px;
+    }
+    .btn {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: var(--ls-wide);
+      text-transform: uppercase;
+      padding: 14px 32px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+    }
+    .btn--hero {
+      background: var(--oceanic-mid);
+      color: var(--white);
+      border: 2px solid transparent;
+    }
+    .btn--hero:hover {
+      border-color: var(--nectarine);
+    }
+
+    /* ── CREDENTIALS BAR ─────────────────────────────────────────────── */
+    .credentials {
+      background: var(--wheat-warm);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 96px 32px;
+    }
+    .credentials__grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .credentials__item {
+      text-align: center;
+      padding: 0 24px;
+      position: relative;
+    }
+    .credentials__item + .credentials__item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1px;
+      height: 56px;
+      background: var(--rule);
+    }
+    .credentials__number {
+      font-family: var(--font-display);
+      font-size: var(--size-xl);
+      font-weight: 500;
+      color: var(--onyx);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .credentials__label {
+      font-family: var(--font-body);
+      font-size: var(--size-eyebrow);
+      font-weight: 500;
+      letter-spacing: var(--ls-wider);
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+
+    @media (max-width: 640px) {
+      .credentials__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px 0;
+      }
+      .credentials__item:nth-child(odd) + .credentials__item::before { display: none; }
+      .credentials__item:nth-child(3)::before { display: none; }
+    }
+
+    /* ── ANCHOR OFFSET for fixed nav ────────────────────────────────── */
+    #services, #work, #about, #contact { scroll-margin-top: 72px; }
+
+    /* ── SERVICES ────────────────────────────────────────────────────── */
+    .services {
+      background: var(--wheat);
+      padding: 96px 32px;
+      border-top: 1px solid var(--rule);
+    }
+    .services__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-headline {
+      font-family: var(--font-display);
+      font-size: var(--size-xl);
+      font-weight: 500;
+      line-height: var(--lh-snug);
+      color: var(--onyx);
+      margin-bottom: 48px;
+    }
+    .section-headline em {
+      font-style: italic;
+      color: var(--nectarine);
+    }
+    .services__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      padding: 36px 32px;
+    }
+    .service-card__eyebrow {
+      font-family: var(--font-body);
+      font-size: var(--size-eyebrow);
+      font-weight: 500;
+      letter-spacing: var(--ls-widest);
+      text-transform: uppercase;
+      color: var(--nectarine);
+      margin-bottom: 12px;
+    }
+    .service-card__title {
+      font-family: var(--font-display);
+      font-size: var(--size-lg);
+      font-weight: 500;
+      color: var(--onyx);
+      line-height: var(--lh-snug);
+      margin-bottom: 16px;
+    }
+    .service-card__body {
+      font-size: var(--size-body);
+      color: var(--slate);
+      line-height: var(--lh-relaxed);
+    }
+
+    @media (max-width: 900px) {
+      .services__grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── PORTFOLIO ───────────────────────────────────────────────────── */
+    .portfolio {
+      background: var(--wheat-warm);
+      padding: 96px 32px;
+      border-top: 1px solid var(--rule);
+    }
+    .portfolio__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .portfolio__grid {
+      columns: 3;
+      column-gap: 12px;
+    }
+    .portfolio__item {
+      break-inside: avoid;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+    }
+    .portfolio__item--portrait { aspect-ratio: 3/4; }
+    .portfolio__item--landscape { aspect-ratio: 4/3; }
+    .portfolio__item--feature { aspect-ratio: 3/4; break-inside: avoid; }
+    .portfolio__item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: var(--radius-sm);
+      transition: transform var(--dur-slow) var(--ease-out);
+    }
+    .portfolio__item:hover img { transform: scale(1.03); }
+    .portfolio__caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(10,23,29,0.82);
+      color: var(--white);
+      font-size: 13px;
+      font-family: var(--font-body);
+      padding: 12px 14px;
+      transform: translateY(100%);
+      transition: transform var(--dur-mid) var(--ease-out);
+    }
+    .portfolio__item::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--nectarine);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--dur-mid) var(--ease-out);
+    }
+    .portfolio__item:hover .portfolio__caption { transform: translateY(0); }
+    .portfolio__item:hover::after { transform: scaleX(1); }
+
+    @media (max-width: 900px) {
+      .portfolio__grid { columns: 2; }
+    }
+    @media (max-width: 540px) {
+      .portfolio__grid { columns: 1; }
+    }
+
+    /* ── ABOUT ───────────────────────────────────────────────────────── */
+    .about {
+      background: var(--wheat);
+      padding: 96px 32px;
+      border-top: 1px solid var(--rule);
+    }
+    .about__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 60fr 40fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .about__subhead {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: var(--size-md);
+      color: var(--onyx);
+      line-height: var(--lh-snug);
+      margin-bottom: 24px;
+    }
+    .about__body {
+      font-size: var(--size-body);
+      color: var(--slate);
+      line-height: var(--lh-relaxed);
+      margin-bottom: 32px;
+    }
+    .about__body p + p { margin-top: 16px; }
+    .about__signature {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .about__signature-name {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: var(--size-md);
+      color: var(--onyx);
+    }
+    .about__signature-title {
+      font-family: var(--font-body);
+      font-size: var(--size-eyebrow);
+      font-weight: 500;
+      letter-spacing: var(--ls-widest);
+      text-transform: uppercase;
+      color: var(--nectarine);
+    }
+    .about__photo-wrap {
+      position: relative;
+    }
+    .about__photo-wrap::before {
+      content: '';
+      position: absolute;
+      top: 16px;
+      left: -4px;
+      width: 4px;
+      height: calc(100% - 32px);
+      background: var(--nectarine);
+      border-radius: 2px;
+    }
+    .about__photo {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (max-width: 768px) {
+      .about__inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .about__photo-wrap { order: -1; }
+    }
+
+    /* ── CONTACT ─────────────────────────────────────────────────────── */
+    .contact {
+      background: var(--oceanic);
+      padding: 96px 32px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .contact__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .contact__headline {
+      font-family: var(--font-display);
+      font-size: var(--size-xl);
+      font-weight: 500;
+      color: var(--white);
+      line-height: var(--lh-snug);
+      margin-bottom: 8px;
+    }
+    .contact__subhead {
+      font-size: var(--size-body-lg);
+      color: var(--nectarine-pale);
+      margin-bottom: 48px;
+    }
+    .contact__form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px 40px;
+    }
+    .contact__form .field--full { grid-column: 1 / -1; }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .field label {
+      font-size: var(--size-eyebrow);
+      font-weight: 500;
+      letter-spacing: var(--ls-widest);
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 8px;
+    }
+    .field input,
+    .field textarea {
+      background: transparent;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      font-size: var(--size-body);
+      padding-bottom: 12px;
+      transition: border-color var(--dur-fast);
+      width: 100%;
+    }
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: rgba(255,255,255,0.25);
+    }
+    .field input:focus,
+    .field textarea:focus {
+      border-bottom-color: var(--nectarine);
+    }
+    .field textarea {
+      resize: vertical;
+      min-height: 120px;
+      line-height: var(--lh-relaxed);
+    }
+    .btn--submit {
+      background: var(--nectarine);
+      color: var(--onyx);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: var(--ls-wide);
+      text-transform: uppercase;
+      padding: 15px 40px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background var(--dur-fast);
+      margin-top: 8px;
+    }
+    .btn--submit:hover { background: var(--nectarine-lt); }
+    .contact__direct {
+      margin-top: 40px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+    }
+    .contact__direct a {
+      color: var(--nectarine-pale);
+      transition: color var(--dur-fast);
+    }
+    .contact__direct a:hover { color: var(--white); }
+    .contact__direct span { margin: 0 6px; opacity: 0.4; }
+
+    @media (max-width: 640px) {
+      .contact__form { grid-template-columns: 1fr; }
+    }
+
+    /* ── THANK-YOU OVERLAY ───────────────────────────────────────────── */
+    #thankYouOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(6,14,18,0.72);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    #thankYouOverlay.ty--visible {
+      display: flex;
+      animation: tyFadeIn var(--dur-slow) var(--ease-out) both;
+    }
+    @keyframes tyFadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    .ty__card {
+      background: var(--wheat);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 48px 44px 44px;
+      max-width: 480px;
+      width: 100%;
+      position: relative;
+      text-align: center;
+      animation: tySlideUp var(--dur-slow) var(--ease-out) both;
+    }
+    @keyframes tySlideUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .ty__close {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      font-size: 22px;
+      line-height: 1;
+      color: var(--slate);
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px 6px;
+      transition: color var(--dur-fast);
+    }
+    .ty__close:hover { color: var(--onyx); }
+    .ty__icon {
+      margin: 0 auto 20px;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ty__eyebrow {
+      font-family: var(--font-body);
+      font-size: var(--size-eyebrow);
+      font-weight: 500;
+      letter-spacing: var(--ls-widest);
+      text-transform: uppercase;
+      color: var(--nectarine);
+      margin-bottom: 12px;
+    }
+    .ty__headline {
+      font-family: var(--font-display);
+      font-size: var(--size-lg);
+      font-weight: 500;
+      color: var(--onyx);
+      line-height: var(--lh-snug);
+      margin-bottom: 16px;
+    }
+    .ty__body {
+      font-size: var(--size-body);
+      color: var(--slate);
+      line-height: var(--lh-relaxed);
+      margin-bottom: 16px;
+    }
+    .ty__sig {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: var(--size-md);
+      color: var(--onyx);
+      margin-bottom: 28px;
+    }
+    .ty__btn {
+      background: var(--oceanic-mid);
+      color: var(--white);
+      border: 2px solid transparent;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: var(--ls-wide);
+      text-transform: uppercase;
+      padding: 13px 36px;
+    }
+    .ty__btn:hover { border-color: var(--nectarine); }
+
+    /* ── FOOTER ──────────────────────────────────────────────────────── */
+    .footer {
+      background: var(--onyx-deep);
+      padding: 48px 32px;
+      border-top: 1px solid var(--nectarine);
+    }
+    .footer__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .footer__wordmark .nav__name { font-size: 17px; }
+    .footer__wordmark .nav__subtitle { color: var(--slate); }
+    .footer__center,
+    .footer__right {
+      font-size: 13px;
+      color: var(--slate);
+      line-height: var(--lh-relaxed);
+    }
+    .footer__center { text-align: center; }
+    .footer__right { text-align: right; }
+    .footer__center a,
+    .footer__right a {
+      color: var(--slate);
+      transition: color var(--dur-fast);
+    }
+    .footer__center a:hover,
+    .footer__right a:hover { color: var(--nectarine-pale); }
+
+    @media (max-width: 768px) {
+      .footer__inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 24px;
+      }
+      .footer__wordmark { display: flex; flex-direction: column; align-items: center; }
+      .footer__center,
+      .footer__right { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ──────────────────────────────────────────────────────────── -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#" class="nav__wordmark">
+        <span class="nav__name">Lauren Armstrong</span>
+        <span class="nav__subtitle">Photography</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="nav__hamburger" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="nav__mobile" id="navMobile">
+      <a href="#services" class="nav__mobile-link">Services</a>
+      <a href="#work" class="nav__mobile-link">Work</a>
+      <a href="#about" class="nav__mobile-link">About</a>
+      <a href="#contact" class="nav__mobile-link">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ── HERO ─────────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero__inner">
+      <p class="eyebrow fade-in">Sports &amp; Youth Photography</p>
+      <h1 class="hero__headline fade-in">
+        Professional photography that<br>
+        represents your program<br>
+        with the <em>quality it deserves.</em>
+      </h1>
+      <p class="hero__subhead fade-in">Sports &amp; youth photography rooted in Pittsburgh, PA</p>
+      <a href="#contact" class="btn btn--hero fade-in">Work With Us</a>
+    </div>
+  </section>
+
+  <!-- ── CREDENTIALS BAR ──────────────────────────────────────────────── -->
+  <section class="credentials">
+    <div class="credentials__grid">
+      <div class="credentials__item fade-in">
+        <div class="credentials__number">2009</div>
+        <div class="credentials__label">Est. Year</div>
+      </div>
+      <div class="credentials__item fade-in" style="transition-delay:80ms">
+        <div class="credentials__number">25+</div>
+        <div class="credentials__label">Years Experience</div>
+      </div>
+      <div class="credentials__item fade-in" style="transition-delay:160ms">
+        <div class="credentials__number">12</div>
+        <div class="credentials__label">Sports Engagements</div>
+      </div>
+      <div class="credentials__item fade-in" style="transition-delay:240ms">
+        <div class="credentials__number">Irwin, PA</div>
+        <div class="credentials__label">Pittsburgh Area</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVICES ─────────────────────────────────────────────────────── -->
+  <section class="services" id="services">
+    <div class="services__inner">
+      <p class="eyebrow fade-in">What We Offer</p>
+      <h2 class="section-headline fade-in">More than a photo. <em>A full program.</em></h2>
+      <div class="services__grid">
+
+        <div class="service-card fade-in">
+          <div class="service-card__eyebrow">Media Days · Senior Night · Private Sessions</div>
+          <h3 class="service-card__title">Team &amp; Individual Photography</h3>
+          <p class="service-card__body">From Senior Media Day in June through Senior Night in October, we run a proven multi-station workflow that moves every player through individual, grade-level, and team photos efficiently — without disrupting your practice schedule. All images delivered via secure, password-protected online galleries.</p>
+        </div>
+
+        <div class="service-card fade-in" style="transition-delay:80ms">
+          <div class="service-card__eyebrow">Vinyl Banners · Yard Signs</div>
+          <h3 class="service-card__title">Senior Banners</h3>
+          <p class="service-card__body">High-grade 13oz vinyl with 4 brass grommets, custom-designed around each senior's portrait in your team's colors. Every banner includes professional retouching and a parent proofing step — no banner goes to print without sign-off.</p>
+        </div>
+
+        <div class="service-card fade-in" style="transition-delay:160ms">
+          <div class="service-card__eyebrow">Enamel Pins · Keepsakes</div>
+          <h3 class="service-card__title">Novelty &amp; Collectibles</h3>
+          <p class="service-card__body">Custom trading cards, enamel pins, patches, keychains, memory mates, and more — all designed in-house by Lauren's novelty collectibles studio. Built to become keepsakes, not forgotten in a drawer.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PORTFOLIO ─────────────────────────────────────────────────────── -->
+  <section class="portfolio" id="work">
+    <div class="portfolio__inner">
+      <p class="eyebrow fade-in">Our Work</p>
+      <h2 class="section-headline fade-in"><em>Our</em> Work.</h2>
+      <div class="portfolio__grid">
+
+        <!-- Feature -->
+        <div class="portfolio__item portfolio__item--portrait fade-in">
+          <img src="/public/images/portfolio/AFFC-PAISLEY-7639.jpg" alt="Allegheny Force FC · Individual Portrait" loading="lazy">
+          <div class="portfolio__caption">Allegheny Force FC · Individual Portrait</div>
+        </div>
+
+        <!-- AFFC individual portraits -->
+        <div class="portfolio__item portfolio__item--portrait fade-in" style="transition-delay:50ms">
+          <img src="/public/images/portfolio/AFFC-HALLIE-7679.jpg" alt="Allegheny Force FC · Hallie" loading="lazy">
+          <div class="portfolio__caption">Allegheny Force FC · Portrait</div>
+        </div>
+        <!--<div class="portfolio__item portfolio__item--portrait fade-in" style="transition-delay:100ms">
+          <img src="/public/images/portfolio/AFFC-CECE-7621.jpg" alt="Allegheny Force FC · Cece" loading="lazy">
+          <div class="portfolio__caption">Allegheny Force FC · Portrait</div>
+        </div>-->
+        <!--->><div class="portfolio__item portfolio__item--portrait fade-in" style="transition-delay:150ms">
+          <img src="/public/images/portfolio/AFFC-BLAKE-7709.jpg" alt="Allegheny Force FC · Blake" loading="lazy">
+          <div class="portfolio__caption">Allegheny Force FC · Portrait</div>
+        </div>-->
+        <div class="portfolio__item portfolio__item--portrait fade-in" style="transition-delay:200ms">
+          <img src="/public/images/portfolio/AFFC-KINS-7803.jpg" alt="Allegheny Force FC · Kins" loading="lazy">
+          <div class="portfolio__caption">Allegheny Force FC · Portrait</div>
+        </div>
+        <!--<div class="portfolio__item portfolio__item--portrait fade-in" style="transition-delay:250ms">
+          <img src="/public/images/portfolio/AFFC-PAISLEY_8x10_2.jpg" alt="Allegheny Force FC · Paisley" loading="lazy">
+          <div class="portfolio__caption">Allegheny Force FC · Portrait</div>
+        </div>-->
+
+        <!-- Team & action -->
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:300ms">
+          <img src="/public/images/portfolio/AFFC-1149-teamchampions.jpg" alt="Allegheny Force FC · Presidents Cup Champions" loading="lazy">
+          <div class="portfolio__caption">Allegheny Force FC · Presidents Cup Champions</div>
+        </div>
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:350ms">
+          <img src="/public/images/portfolio/7thGradeGirlsBasketball_1_.jpg" alt="PT Warriors · Girls Basketball" loading="lazy">
+          <div class="portfolio__caption">PT Warriors · Girls Basketball</div>
+        </div>
+
+        <!-- AF individual portraits -->
+       <!-- <div class="portfolio__item portfolio__item--portrait fade-in" style="transition-delay:400ms">
+          <img src="/public/images/portfolio/AF-KINS_1.jpg" alt="Allegheny Force · Kins" loading="lazy">
+          <div class="portfolio__caption">Allegheny Force · Portrait</div>
+        </div>-->
+        <!--<div class="portfolio__item portfolio__item--portrait fade-in" style="transition-delay:450ms">
+          <img src="/public/images/portfolio/AF-MARGAUX-1.jpg" alt="Allegheny Force · Margaux" loading="lazy">
+          <div class="portfolio__caption">Allegheny Force · Portrait</div>
+        </div>-->
+        <!--<div class="portfolio__item portfolio__item--portrait fade-in" style="transition-delay:500ms">
+          <img src="/public/images/portfolio/AF-CECE_1.jpg" alt="Allegheny Force · Cece" loading="lazy">
+          <div class="portfolio__caption">Allegheny Force · Portrait</div>
+        </div>-->
+        <div class="portfolio__item portfolio__item--portrait fade-in" style="transition-delay:550ms">
+          <img src="/public/images/portfolio/AF-HALLIE-6454.jpg" alt="Allegheny Force · Hallie" loading="lazy">
+          <div class="portfolio__caption">Allegheny Force · Portrait</div>
+        </div>
+
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:600ms">
+          <img src="/public/images/portfolio/Penn%20Trafford%20Volleyball.jpg" alt="Penn-Trafford MS · Volleyball" loading="lazy">
+          <div class="portfolio__caption">Penn-Trafford MS · Volleyball</div>
+        </div>
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:650ms">
+          <img src="/public/images/portfolio/PTSC-BLAKE-5450.jpg" alt="Penn-Trafford Soccer · Action" loading="lazy">
+          <div class="portfolio__caption">Penn-Trafford Soccer · Action</div>
+        </div>
+
+        <!--<div class="portfolio__item portfolio__item--portrait fade-in" style="transition-delay:700ms">
+          <img src="/public/images/portfolio/VB-BLAKE-1.jpg" alt="Penn-Trafford MS · Volleyball" loading="lazy">
+          <div class="portfolio__caption">Penn-Trafford MS · Volleyball</div>
+        </div>
+        <div class="portfolio__item portfolio__item--portrait fade-in" style="transition-delay:750ms">
+          <img src="/public/images/portfolio/Stripe_Kins_New5.jpg" alt="Allegheny Force · Custom Background" loading="lazy">
+          <div class="portfolio__caption">Allegheny Force · Custom Background</div>
+        </div>-->
+
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:800ms">
+          <img src="/public/images/portfolio/SOCCER-5765.jpg" alt="Soccer · Action" loading="lazy">
+          <div class="portfolio__caption">Soccer · Action</div>
+        </div>
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:850ms">
+          <img src="/public/images/portfolio/SOCCER-6704.jpg" alt="Soccer · Action" loading="lazy">
+          <div class="portfolio__caption">Soccer · Action</div>
+        </div>
+
+        <!-- Westmoreland Eagles portraits -->
+        <div class="portfolio__item portfolio__item--portrait fade-in" style="transition-delay:900ms">
+          <img src="/public/images/portfolio/Blake-9059.jpg" alt="Westmoreland Eagles · Blake" loading="lazy">
+          <div class="portfolio__caption">Westmoreland Eagles · Action</div>
+        </div>
+        <div class="portfolio__item portfolio__item--portrait fade-in" style="transition-delay:950ms">
+          <img src="/public/images/portfolio/Blake-9178.jpg" alt="Westmoreland Eagles · Blake" loading="lazy">
+          <div class="portfolio__caption">Westmoreland Eagles · Action</div>
+        </div>
+        <div class="portfolio__item portfolio__item--portrait fade-in" style="transition-delay:1000ms">
+          <img src="/public/images/portfolio/RYLAND8148_5x7_1.jpg" alt="Westmoreland Eagles · Ryland" loading="lazy">
+          <div class="portfolio__caption">Westmoreland Eagles · Action</div>
+        </div>
+        <div class="portfolio__item portfolio__item--portrait fade-in" style="transition-delay:1050ms">
+          <img src="/public/images/portfolio/RYLAND8159_5x7_1.jpg" alt="Westmoreland Eagles · Ryland" loading="lazy">
+          <div class="portfolio__caption">Westmoreland Eagles · Action</div>
+        </div>
+        <div class="portfolio__item portfolio__item--portrait fade-in" style="transition-delay:1100ms">
+          <img src="/public/images/portfolio/AFFC-52Blake_square.jpg" alt="Allegheny Force FC · Blake #52" loading="lazy">
+          <div class="portfolio__caption">Allegheny Force FC · Portrait</div>
+        </div>
+
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:1150ms">
+          <img src="/public/images/portfolio/GreenFireball_Boys.jpg" alt="Green Fireball · Team" loading="lazy">
+          <div class="portfolio__caption">Green Fireball · Team</div>
+        </div>
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:1200ms">
+          <img src="/public/images/portfolio/GreenFireball_Boys_4.jpg" alt="Green Fireball · Action" loading="lazy">
+          <div class="portfolio__caption">Green Fireball · Action</div>
+        </div>
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:1250ms">
+          <img src="/public/images/portfolio/U10Team_Green.jpg" alt="PT Soccer · U10 Boys" loading="lazy">
+          <div class="portfolio__caption">PT Soccer · U10 Boys</div>
+        </div>
+
+        <!--<div class="portfolio__item portfolio__item--portrait fade-in" style="transition-delay:1300ms">
+          <img src="/public/images/portfolio/Margaux-9159.jpg" alt="Allegheny Force · Action" loading="lazy">
+          <div class="portfolio__caption">Allegheny Force · Action</div>
+        </div>-->
+
+        <!-- Westmoreland Little Eagles hockey -->
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:1350ms">
+          <img src="/public/images/portfolio/LE-LASTDAY-GROUP-6772.jpg" alt="Westmoreland Little Eagles · Hockey" loading="lazy">
+          <div class="portfolio__caption">Westmoreland Little Eagles · Team Shot</div>
+        </div>
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:1400ms">
+          <img src="/public/images/portfolio/LE-RYLAND-3955.jpg" alt="Westmoreland Eagles · Ryland" loading="lazy">
+          <div class="portfolio__caption">Westmoreland Eagles · Action</div>
+        </div>
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:1450ms">
+          <img src="/public/images/portfolio/LE-RYLAND-3977.jpg" alt="Westmoreland Eagles · Ryland" loading="lazy">
+          <div class="portfolio__caption">Westmoreland Eagles · Action</div>
+        </div>
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:1500ms">
+          <img src="/public/images/portfolio/LE-RYLAND-4050.jpg" alt="Westmoreland Eagles · Ryland" loading="lazy">
+          <div class="portfolio__caption">Westmoreland Eagles · Action</div>
+        </div>
+
+        <!-- AFFC team -->
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:1550ms">
+          <img src="/public/images/portfolio/AFFC-0238v.jpg" alt="Allegheny Force FC · Team" loading="lazy">
+          <div class="portfolio__caption">Allegheny Force FC · Team</div>
+        </div>
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:1600ms">
+          <img src="/public/images/portfolio/AFFC-0508.jpg" alt="Allegheny Force FC · Team" loading="lazy">
+          <div class="portfolio__caption">Allegheny Force FC · Team</div>
+        </div>
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:1650ms">
+          <img src="/public/images/portfolio/AFFC-0589.jpg" alt="Allegheny Force FC · Team" loading="lazy">
+          <div class="portfolio__caption">Allegheny Force FC · Team</div>
+        </div>
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:1700ms">
+          <img src="/public/images/portfolio/AFFC-0641.jpg" alt="Allegheny Force FC · Team" loading="lazy">
+          <div class="portfolio__caption">Allegheny Force FC · Team</div>
+        </div>
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:1750ms">
+          <img src="/public/images/portfolio/AFFC-0645.jpg" alt="Allegheny Force FC · Team" loading="lazy">
+          <div class="portfolio__caption">Allegheny Force FC · Team</div>
+        </div>
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:1800ms">
+          <img src="/public/images/portfolio/AFFC-5164.jpg" alt="Allegheny Force FC · Action" loading="lazy">
+          <div class="portfolio__caption">Allegheny Force FC · Action</div>
+        </div>
+
+        <!-- Volleyball action -->
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:1850ms">
+          <img src="/public/images/portfolio/VB-7276.jpg" alt="Volleyball · Action" loading="lazy">
+          <div class="portfolio__caption">Penn-Trafford · Volleyball Action</div>
+        </div>
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:1900ms">
+          <img src="/public/images/portfolio/VB-7287.jpg" alt="Volleyball · Action" loading="lazy">
+          <div class="portfolio__caption">Penn-Trafford · Volleyball Action</div>
+        </div>
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:1950ms">
+          <img src="/public/images/portfolio/VB-7302.jpg" alt="Volleyball · Action" loading="lazy">
+          <div class="portfolio__caption">Penn-Trafford · Volleyball Action</div>
+        </div>
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:2000ms">
+          <img src="/public/images/portfolio/VB-7459.jpg" alt="Volleyball · Action" loading="lazy">
+          <div class="portfolio__caption">Penn-Trafford · Volleyball Action</div>
+        </div>
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:2050ms">
+          <img src="/public/images/portfolio/VB-7571.jpg" alt="Volleyball · Action" loading="lazy">
+          <div class="portfolio__caption">Penn-Trafford · Volleyball Action</div>
+        </div>
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:2100ms">
+          <img src="/public/images/portfolio/VB-7584.jpg" alt="Volleyball · Action" loading="lazy">
+          <div class="portfolio__caption">Penn-Trafford · Volleyball Action</div>
+        </div>
+
+        <!-- Design / memory mates -->
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:2150ms">
+          <img src="/public/images/portfolio/GreenGoldField-GirlsConcept1b.jpg" alt="Custom Background · PT Warriors Girls Concept" loading="lazy">
+          <div class="portfolio__caption">Custom Background · PT Warriors Girls Concept</div>
+        </div>
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:2200ms">
+          <img src="/public/images/portfolio/GreenGoldField-GirlsConcept5.jpg" alt="Custom Background · Green & Gold Girls" loading="lazy">
+          <div class="portfolio__caption">Custom Background · Green &amp; Gold Girls</div>
+        </div>
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:2250ms">
+          <img src="/public/images/portfolio/GreenGoldField-BoysConcept1.jpg" alt="Custom Background · PT Warriors Boys Concept" loading="lazy">
+          <div class="portfolio__caption">Custom Background · PT Warriors Boys Concept</div>
+        </div>
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:2300ms">
+          <img src="/public/images/portfolio/PTMS_horizontal_PT_4x6.jpg" alt="Memory Mate · PT MS Design" loading="lazy">
+          <div class="portfolio__caption">Memory Mate · PT MS Design</div>
+        </div>
+        <div class="portfolio__item portfolio__item--landscape fade-in" style="transition-delay:2350ms">
+          <img src="/public/images/portfolio/TEAM7835_5x7_2.jpg" alt="Memory Mate · Team Layout" loading="lazy">
+          <div class="portfolio__caption">Memory Mate · Team Layout</div>
+        </div>
+        <div class="portfolio__item portfolio__item--portrait fade-in" style="transition-delay:2400ms">
+          <img src="/public/images/portfolio/RYLAND8148_5x7_1.jpg" alt="Memory Mate · Ryland" loading="lazy">
+          <div class="portfolio__caption">Memory Mate · Action</div>
+        </div>
+
+        <div class="portfolio__item portfolio__item--portrait fade-in" style="transition-delay:2450ms">
+          <img src="/public/images/portfolio/LA-8141-edit2.jpg" alt="Lauren Armstrong Photography · Portrait" loading="lazy">
+          <div class="portfolio__caption">Lauren Armstrong Photography · Portrait</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ─────────────────────────────────────────────────────────── -->
+  <section class="about" id="about">
+    <div class="about__inner">
+      <div class="about__text">
+        <p class="eyebrow fade-in">Who We Are</p>
+        <h2 class="section-headline fade-in">A husband-and-wife studio. <em>Built in this community.</em></h2>
+        <p class="about__subhead fade-in">A photography and design practice with deep roots in Penn-Trafford.</p>
+        <div class="about__body fade-in">
+          <p>Lauren Armstrong Photography has delivered professional portrait and sports photography since 2009. Lauren and Christian Armstrong bring over 25 combined years of photography, graphic design, and creative direction to your project.</p>
+          <p>We live in Penn-Trafford. Christian coaches PT Travel Soccer and Westmoreland Eagles Hockey. We're not just your photographer — we have a personal stake in how your program is represented.</p>
+        </div>
+        <div class="about__signature fade-in">
+          <span class="about__signature-name">Lauren Armstrong</span>
+          <span class="about__signature-title">Lead Photographer, Creative Director</span>
+        </div>
+      </div>
+      <div class="about__photo-wrap fade-in">
+        <img
+          class="about__photo"
+          src="/public/images/portfolio/Armstrong%20Family.jpg"
+          alt="Lauren and Christian Armstrong"
+          loading="lazy"
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ───────────────────────────────────────────────────────── -->
+  <section class="contact" id="contact">
+    <div class="contact__inner">
+      <p class="eyebrow eyebrow--white fade-in">Get In Touch</p>
+      <h2 class="contact__headline fade-in">Let's work together.</h2>
+      <p class="contact__subhead fade-in">Tell us about your program and we'll be in touch within 24 hours.</p>
+
+      <form
+        id="contactForm"
+        class="contact__form fade-in"
+        action="https://formspree.io/f/xkokllnn"
+        method="POST"
+      >
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+        </div>
+
+        <div class="field">
+          <label for="org">Organization / Team</label>
+          <input type="text" id="org" name="organization" placeholder="School, club, or team name">
+        </div>
+
+        <div class="field">
+          <label for="sport">Sport</label>
+          <input type="text" id="sport" name="sport" placeholder="Soccer, basketball, hockey…">
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="(412) 555-0100">
+        </div>
+
+        <div class="field field--full">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell us about your program, timing, and what you're looking for…" required></textarea>
+        </div>
+
+        <div class="field--full">
+          <button type="submit" class="btn btn--submit" id="submitBtn">Send Message</button>
+        </div>
+      </form>
+
+      <p class="contact__direct fade-in">
+        Or reach us directly —
+        <a href="mailto:photography@laurenarmstrong.net">photography@laurenarmstrong.net</a><span>·</span>
+        <a href="tel:4129015898">(412) 901-5898</a><span>·</span>
+        <a href="https://laurenarmstrongphotography.com" target="_blank" rel="noopener">laurenarmstrongphotography.com</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ────────────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__wordmark nav__wordmark">
+        <span class="nav__name" style="color:var(--slate)">Lauren Armstrong</span>
+        <span class="nav__subtitle">Photography</span>
+      </div>
+      <div class="footer__center">
+        PO Box 147, Manor PA 15665<br>
+        <a href="tel:4129015898">(412) 901-5898</a><br>
+        <a href="mailto:photography@laurenarmstrong.net">photography@laurenarmstrong.net</a>
+      </div>
+      <div class="footer__right">
+        &copy; 2026 Lauren Armstrong Photography<br>All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── THANK-YOU OVERLAY ──────────────────────────────────────────────── -->
+  <div id="thankYouOverlay" aria-modal="true" role="dialog" aria-label="Message sent">
+    <div class="ty__card">
+      <button class="ty__close" id="tyClose" aria-label="Close">&times;</button>
+      <div class="ty__icon">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="20" cy="20" r="20" fill="var(--nectarine)" opacity="0.15"/>
+          <path d="M12 20.5l5.5 5.5 10.5-11" stroke="var(--nectarine)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <p class="ty__eyebrow">Message Received</p>
+      <h2 class="ty__headline">Thank you for reaching out.</h2>
+      <p class="ty__body">We'll review your message and be in touch within 24 hours. We look forward to working with your program.</p>
+      <p class="ty__sig">— Lauren Armstrong Photography</p>
+      <button class="btn ty__btn" id="tyDismiss">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // ── NAV HAMBURGER ──────────────────────────────────────────────────
+    const nav = document.getElementById('nav');
+    const navToggle = document.getElementById('navToggle');
+    navToggle.addEventListener('click', () => {
+      nav.classList.toggle('nav--open');
+    });
+
+    // Close mobile nav on link click
+    document.querySelectorAll('.nav__mobile a').forEach(link => {
+      link.addEventListener('click', () => nav.classList.remove('nav--open'));
+    });
+
+    // ── NAV TRANSPARENCY ON SCROLL ────────────────────────────────────
+    // Switch from transparent (over hero) to wheat (once hero scrolls away)
+    const hero = document.querySelector('.hero');
+    const navScrollThreshold = () => hero ? hero.offsetHeight * 0.6 : 300;
+    const updateNav = () => {
+      if (window.scrollY > navScrollThreshold()) {
+        nav.classList.add('nav--scrolled');
+      } else {
+        nav.classList.remove('nav--scrolled');
+      }
+    };
+    window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav(); // run once on load
+
+    // ── INTERSECTION OBSERVER FADE-INS ────────────────────────────────
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // ── SMOOTH SCROLL (offset for fixed nav) ──────────────────────────
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', e => {
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const navH = nav.offsetHeight;
+          const top = target.getBoundingClientRect().top + window.scrollY - navH;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // ── FORMSPREE AJAX SUBMIT + THANK-YOU OVERLAY ─────────────────────
+    const contactForm  = document.getElementById('contactForm');
+    const submitBtn    = document.getElementById('submitBtn');
+    const overlay      = document.getElementById('thankYouOverlay');
+    const tyClose      = document.getElementById('tyClose');
+    const tyDismiss    = document.getElementById('tyDismiss');
+
+    const showOverlay = () => {
+      overlay.classList.add('ty--visible');
+      overlay.focus();
+      document.body.style.overflow = 'hidden';
+    };
+    const hideOverlay = () => {
+      overlay.classList.remove('ty--visible');
+      document.body.style.overflow = '';
+    };
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.textContent = 'Sending…';
+      submitBtn.disabled = true;
+
+      try {
+        const res = await fetch(contactForm.action, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (res.ok) {
+          contactForm.reset();
+          showOverlay();
+        } else {
+          const data = await res.json();
+          const msg = data?.errors?.map(e => e.message).join(', ') || 'Something went wrong. Please try again.';
+          alert(msg);
+        }
+      } catch {
+        alert('Network error — please check your connection and try again.');
+      } finally {
+        submitBtn.textContent = 'Send Message';
+        submitBtn.disabled = false;
+      }
+    });
+
+    // Close overlay on button, X, backdrop click, or Escape key
+    tyClose.addEventListener('click', hideOverlay);
+    tyDismiss.addEventListener('click', hideOverlay);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) hideOverlay(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideOverlay(); });
+  </script>
+</body>
+</html>
